@@ -1,0 +1,49 @@
+{
+    "source_file": "clean_sample.eml",
+    "analyzed_at_utc": "2026-11-28T16:20:32.526068+00:00",
+    "headers": {
+        "from": [
+            {
+                "display_name": "HR Department",
+                "address": "hr@company.test",
+                "domain": "company.test"
+            }
+        ],
+        "to": [
+            {
+                "display_name": "",
+                "address": "employee@company.test",
+                "domain": "company.test"
+            }
+        ],
+        "reply_to": [],
+        "return_path": [],
+        "subject": "Monthly HR Announcement",
+        "date": "Sat, 28 Nov 2026 09:00:00 +0000",
+        "message_id": "<sample-002@company.test>",
+        "received": []
+    },
+    "authentication_results": [
+        {
+            "method": "spf",
+            "result": "pass"
+        },
+        {
+            "method": "dkim",
+            "result": "pass"
+        },
+        {
+            "method": "dmarc",
+            "result": "pass"
+        }
+    ],
+    "urls": [],
+    "attachments": [],
+    "findings": [],
+    "limitations": [
+        "Authentication results are read from email headers and are not independently verified.",
+        "The tool does not perform live URL reputation checks.",
+        "The tool does not execute or extract attachment files.",
+        "Findings are indicators requiring human investigation."
+    ]
+}
