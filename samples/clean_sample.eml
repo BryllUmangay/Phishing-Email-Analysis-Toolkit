@@ -1,0 +1,17 @@
+From: HR Department <hr@company.test>
+To: employee@company.test
+Subject: Monthly HR Announcement
+Date: Sat, 28 Nov 2026 09:00:00 +0000
+Message-ID: <sample-002@company.test>
+MIME-Version: 1.0
+Authentication-Results: mx.company.test; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+This is a reminder that the monthly HR announcement
+will be available through the company's normal
+internal communication channel.
+
+Thank you,
+HR Department

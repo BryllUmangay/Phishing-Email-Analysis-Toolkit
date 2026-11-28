@@ -1,0 +1,34 @@
+From: "IT Support" <support@sender-example.test>
+Reply-To: billing@different-example.test
+Return-Path: <bounce@different-example.test>
+To: employee@company.test
+Subject: Action Required: Mailbox Verification
+Date: Sat, 28 Nov 2026 09:00:00 +0000
+Message-ID: <sample-001@sender-example.test>
+MIME-Version: 1.0
+Authentication-Results: mx.company.test; spf=fail; dkim=none; dmarc=fail
+Content-Type: multipart/mixed; boundary="BOUNDARY123"
+
+--BOUNDARY123
+Content-Type: text/plain; charset="utf-8"
+
+Dear Employee,
+
+Your mailbox requires verification.
+
+Please review your mailbox here:
+https://login.sender-example.test/verify
+
+Failure to do so may result in account suspension.
+
+Regards,
+IT Support
+
+--BOUNDARY123
+Content-Type: application/octet-stream; name="invoice.hta"
+Content-Disposition: attachment; filename="invoice.hta"
+Content-Transfer-Encoding: base64
+
+SGVsbG8gZnJvbSBhIGhhcm1sZXNzIHRlc3QgZmlsZS4K
+
+--BOUNDARY123--
