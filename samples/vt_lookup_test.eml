@@ -1,0 +1,13 @@
+From: Security Lab <lab@example.test>
+To: analyst@example.test
+Subject: Public URL Reputation Test
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+This is a synthetic laboratory test email.
+
+Public URL reputation lookup:
+https://example.com/
+
+This email is intended for testing the
+VirusTotal API integration.

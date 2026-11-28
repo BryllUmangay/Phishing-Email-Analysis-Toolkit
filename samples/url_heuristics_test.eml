@@ -1,0 +1,25 @@
+From: Security Lab <lab@example.test>
+To: analyst@example.test
+Subject: URL Heuristics Test
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Synthetic URL detection tests:
+
+1. IP-based URL:
+http://192.0.2.10/login
+
+2. Punycode-style hostname:
+https://xn--login.example.test/
+
+3. URL user-information:
+https://trusted.example@attacker.example.test:8080/login
+
+4. Excessive subdomains:
+https://a.b.c.d.e.example.test/login
+
+5. Unusually long URL:
+https://example.test/login?data=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+These URLs are synthetic test indicators.
+Do not visit them.
