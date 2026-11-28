@@ -1,0 +1,101 @@
+{
+    "source_file": "suspicious_sample.eml",
+    "analyzed_at_utc": "2026-11-28T16:52:29.185169+00:00",
+    "headers": {
+        "from": [
+            {
+                "display_name": "IT Support",
+                "address": "support@sender-example.test",
+                "domain": "sender-example.test"
+            }
+        ],
+        "to": [
+            {
+                "display_name": "",
+                "address": "employee@company.test",
+                "domain": "company.test"
+            }
+        ],
+        "reply_to": [
+            {
+                "display_name": "",
+                "address": "billing@different-example.test",
+                "domain": "different-example.test"
+            }
+        ],
+        "return_path": [
+            {
+                "display_name": "",
+                "address": "bounce@different-example.test",
+                "domain": "different-example.test"
+            }
+        ],
+        "subject": "Action Required: Mailbox Verification",
+        "date": "Sat, 28 Nov 2026 09:00:00 +0000",
+        "message_id": "<sample-001@sender-example.test>",
+        "received": []
+    },
+    "authentication_results": [
+        {
+            "method": "spf",
+            "result": "fail"
+        },
+        {
+            "method": "dkim",
+            "result": "none"
+        },
+        {
+            "method": "dmarc",
+            "result": "fail"
+        }
+    ],
+    "urls": [
+        {
+            "url": "hxxps://login[.]sender-example[.]test/verify",
+            "domain": "login.sender-example.test",
+            "source": "body_text"
+        }
+    ],
+    "attachments": [
+        {
+            "filename": "invoice.hta",
+            "content_type": "application/octet-stream",
+            "size_bytes": 33,
+            "sha256": "a0b97d25b6f1833ded5bd1d98cd0f9004f0b350be0b567b86ad1706a893cf1f3",
+            "risky_extension": true
+        }
+    ],
+    "findings": [
+        {
+            "severity": "Medium",
+            "indicator": "Reply-To domain mismatch",
+            "details": "The Reply-To domain differs from the sender domain."
+        },
+        {
+            "severity": "Low",
+            "indicator": "Return-Path domain mismatch",
+            "details": "The Return-Path domain differs from the sender domain."
+        },
+        {
+            "severity": "Medium",
+            "indicator": "SPF fail",
+            "details": "Reported SPF result: fail."
+        },
+        {
+            "severity": "High",
+            "indicator": "DMARC fail",
+            "details": "Reported DMARC result: fail."
+        },
+        {
+            "severity": "Medium",
+            "indicator": "Attachment extension requires review",
+            "details": "invoice.hta uses an extension commonly associated with executable or macro-enabled content."
+        }
+    ],
+    "limitations": [
+        "Authentication results are read from email headers and are not independently verified.",
+        "The tool does not perform live URL reputation checks.",
+        "The tool does not execute or extract attachment files.",
+        "Findings are indicators requiring human investigation."
+    ]
+}

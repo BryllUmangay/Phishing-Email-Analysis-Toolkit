@@ -1,0 +1,56 @@
+{
+    "project": "Phishing Email Analysis Toolkit",
+    "version": "2.0",
+    "source_file": "clean_sample.eml",
+    "analyzed_at_utc": "2026-11-28T17:12:30.478480+00:00",
+    "virustotal_enabled": false,
+    "headers": {
+        "from": [
+            {
+                "display_name": "HR Department",
+                "address": "hr@company.test",
+                "domain": "company.test"
+            }
+        ],
+        "to": [
+            {
+                "display_name": "",
+                "address": "employee@company.test",
+                "domain": "company.test"
+            }
+        ],
+        "reply_to": [],
+        "return_path": [],
+        "subject": "Monthly HR Announcement",
+        "date": "Sat, 28 Nov 2026 09:00:00 +0000",
+        "message_id": "<sample-002@company.test>",
+        "received": []
+    },
+    "authentication_results": [
+        {
+            "method": "spf",
+            "result": "pass"
+        },
+        {
+            "method": "dkim",
+            "result": "pass"
+        },
+        {
+            "method": "dmarc",
+            "result": "pass"
+        }
+    ],
+    "urls": [],
+    "attachments": [],
+    "findings": [],
+    "limitations": [
+        "Authentication results are read from email headers and are not independently verified.",
+        "Detection rules use heuristics and can produce false positives or false negatives.",
+        "VirusTotal results are external reputation data and do not independently establish maliciousness.",
+        "VirusTotal lookups may disclose queried indicators to its dataset.",
+        "The tool does not submit URLs for fresh scanning.",
+        "The tool does not upload attachment contents.",
+        "The tool does not execute or extract attachments.",
+        "A missing VirusTotal report does not mean an indicator is safe."
+    ]
+}

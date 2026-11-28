@@ -1,0 +1,130 @@
+{
+    "project": "Phishing Email Analysis Toolkit",
+    "version": "2.0",
+    "source_file": "url_heuristics_test.eml",
+    "analyzed_at_utc": "2026-11-28T17:12:20.123664+00:00",
+    "virustotal_enabled": false,
+    "headers": {
+        "from": [
+            {
+                "display_name": "Security Lab",
+                "address": "lab@example.test",
+                "domain": "example.test"
+            }
+        ],
+        "to": [
+            {
+                "display_name": "",
+                "address": "analyst@example.test",
+                "domain": "example.test"
+            }
+        ],
+        "reply_to": [],
+        "return_path": [],
+        "subject": "URL Heuristics Test",
+        "date": "",
+        "message_id": "",
+        "received": []
+    },
+    "authentication_results": [],
+    "urls": [
+        {
+            "url": "hxxp://192[.]0[.]2[.]10/login",
+            "domain": "192.0.2.10",
+            "source": "body_text",
+            "is_ip_address": true,
+            "is_punycode": false,
+            "has_userinfo": false,
+            "port": null,
+            "hostname_label_count": 4,
+            "url_length": 23
+        },
+        {
+            "url": "hxxps://xn--login[.]example[.]test/",
+            "domain": "xn--login.example.test",
+            "source": "body_text",
+            "is_ip_address": false,
+            "is_punycode": true,
+            "has_userinfo": false,
+            "port": null,
+            "hostname_label_count": 3,
+            "url_length": 31
+        },
+        {
+            "url": "hxxps://attacker[.]example[.]test:8080/login",
+            "domain": "attacker.example.test",
+            "source": "body_text",
+            "is_ip_address": false,
+            "is_punycode": false,
+            "has_userinfo": true,
+            "port": 8080,
+            "hostname_label_count": 3,
+            "url_length": 56
+        },
+        {
+            "url": "hxxps://a[.]b[.]c[.]d[.]e[.]example[.]test/login",
+            "domain": "a.b.c.d.e.example.test",
+            "source": "body_text",
+            "is_ip_address": false,
+            "is_punycode": false,
+            "has_userinfo": false,
+            "port": null,
+            "hostname_label_count": 7,
+            "url_length": 36
+        },
+        {
+            "url": "hxxps://example[.]test/login?data=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "domain": "example.test",
+            "source": "body_text",
+            "is_ip_address": false,
+            "is_punycode": false,
+            "has_userinfo": false,
+            "port": null,
+            "hostname_label_count": 2,
+            "url_length": 260
+        }
+    ],
+    "attachments": [],
+    "findings": [
+        {
+            "severity": "Medium",
+            "indicator": "IP-based URL",
+            "details": "URL uses an IP address: hxxp://192[.]0[.]2[.]10/login"
+        },
+        {
+            "severity": "Medium",
+            "indicator": "Punycode hostname",
+            "details": "Hostname contains an xn-- label: hxxps://xn--login[.]example[.]test/"
+        },
+        {
+            "severity": "High",
+            "indicator": "URL user-information detected",
+            "details": "URL contains user-information before its hostname: hxxps://attacker[.]example[.]test:8080/login"
+        },
+        {
+            "severity": "Low",
+            "indicator": "Non-standard URL port",
+            "details": "URL uses port 8080: hxxps://attacker[.]example[.]test:8080/login"
+        },
+        {
+            "severity": "Low",
+            "indicator": "High hostname label count",
+            "details": "Hostname has 7 labels: hxxps://a[.]b[.]c[.]d[.]e[.]example[.]test/login"
+        },
+        {
+            "severity": "Low",
+            "indicator": "Unusually long URL",
+            "details": "URL exceeds 150 characters: hxxps://example[.]test/login?data=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+    ],
+    "limitations": [
+        "Authentication results are read from email headers and are not independently verified.",
+        "Detection rules use heuristics and can produce false positives or false negatives.",
+        "VirusTotal results are external reputation data and do not independently establish maliciousness.",
+        "VirusTotal lookups may disclose queried indicators to its dataset.",
+        "The tool does not submit URLs for fresh scanning.",
+        "The tool does not upload attachment contents.",
+        "The tool does not execute or extract attachments.",
+        "A missing VirusTotal report does not mean an indicator is safe."
+    ]
+}
